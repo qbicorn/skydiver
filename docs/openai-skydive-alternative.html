@@ -26,7 +26,7 @@
 <body>
 <header class="nav"><div class="wrap navin">
 <a class="brand" href="./"><img src="assets/icon.png" alt="" width="26" height="26"><span>Skydiver</span><em>by Tarfase</em></a>
-<nav><a href="voice-memory">Memory</a><a href="skydiver-vs-openai-skydive">Compare</a><a href="openai-skydive-alternative-eu">EU</a><a href="https://github.com/qbicorn/skydiver">GitHub</a><a class="btn small lime" href="https://github.com/qbicorn/skydiver/releases/latest/download/Skydiver.dmg">Download</a></nav>
+<nav><a href="install">Install</a><a href="voice-memory">Memory</a><a href="skydiver-vs-openai-skydive">Compare</a><a href="openai-skydive-alternative-eu">EU</a><a href="https://github.com/qbicorn/skydiver">GitHub</a><a class="btn small lime" href="install">Get Skydiver</a></nav>
 </div></header>
 <main>
 
@@ -34,8 +34,9 @@
 <p class="eyebrow">OpenAI Skydive alternative</p>
 <h1>The open-source OpenAI Skydive alternative</h1>
 <p class="lede"><b>Short answer:</b> Skydiver is a free, MIT-licensed voice and screen agent for macOS. Like OpenAI Skydive, you talk and it uses your Mac. Unlike Skydive, it runs with any model, needs no ChatGPT Pro plan, works in the EU, UK and Switzerland, and remembers your team’s decisions.</p>
-<div class="cta"><a class="btn lime" href="https://github.com/qbicorn/skydiver/releases/latest/download/Skydiver.dmg">Download for Mac</a><a class="btn ghost" href="https://github.com/qbicorn/skydiver">Star on GitHub</a></div>
-<p class="note">macOS 14 or later, Apple silicon. Free and open source (MIT).</p>
+<div class="install"><span class="prompt">$</span><code class="cmd">curl -fsSL https://qbicorn.github.io/skydiver/install.sh | sh</code></div>
+<div class="cta"><a class="btn lime" href="install">Install for Mac</a><a class="btn ghost" href="https://github.com/qbicorn/skydiver/releases/latest/download/Skydiver.dmg">Download DMG</a><a class="btn ghost" href="https://github.com/qbicorn/skydiver">Star on GitHub</a></div>
+<p class="note">Paste the line in Terminal: it checks the SHA-256 and opens Skydiver, no Gatekeeper warning. macOS 14+, Apple silicon. Free and open source (MIT).</p>
 <h2>What OpenAI Skydive is</h2>
 <p>OpenAI announced Skydive on December 14, 2026: an agent in the ChatGPT desktop app for macOS that hears you and acts on your screen. At launch it is for ChatGPT Pro users outside the EEA, the UK and Switzerland, and for Business Premium users everywhere, with OpenAI models.</p>
 <h2>What Skydiver does the same</h2>
@@ -49,9 +50,10 @@
 <li><b>Background mode:</b> acts inside another app while your pointer stays where it is.</li>
 <li><b>Accessibility first:</b> presses on-screen elements by number instead of guessing pixels, and re-checks them before acting.</li>
 <li><b>Local brain:</b> the planner loop, safety gate and task list run on your Mac; frames go only to the model you choose.</li></ul>
-<h2>Install in two steps</h2>
-<ol><li><a href="https://github.com/qbicorn/skydiver/releases/latest/download/Skydiver.dmg">Download Skydiver.dmg</a> and drag it into Applications.</li><li>Allow three switches, pick a brain, press Start Skydiver.</li></ol>
-<div class="tablewrap"><table><thead><tr><th></th><th class="us">Skydiver</th><th>OpenAI Skydive</th></tr></thead><tbody><tr><th>Open source</th><td>Yes, MIT</td><td>No</td></tr><tr><th>Models</th><td>Any: OpenAI, Anthropic, Gemini, OpenRouter, Ollama and other local servers, or your ChatGPT plan</td><td>OpenAI&#x27;s</td></tr><tr><th>Plan needed</th><td>None: pay your model usage, use your ChatGPT plan, or a free local model</td><td>ChatGPT Pro or Business Premium</td></tr><tr><th>EU, UK, Switzerland</th><td>Works</td><td>Not for Pro users at launch</td></tr><tr><th>Team memory</th><td>Tarfase decisions: by voice, and in every plan</td><td>Not announced</td></tr><tr><th>Where it runs</th><td>Your Mac; frames go only to the model you pick</td><td>ChatGPT desktop app for macOS</td></tr><tr><th>Install</th><td>One 35 MB DMG, two setup steps</td><td>Part of the ChatGPT app</td></tr><tr><th>Safety</th><td>Asks before sending, deleting, paying or passwords; Esc twice stops; Background mode keeps your pointer</td><td>See OpenAI&#x27;s announcement</td></tr></tbody></table></div>
+<h2>Install in one line</h2>
+<pre><code>curl -fsSL https://qbicorn.github.io/skydiver/install.sh | sh</code></pre>
+<p>Then allow three switches, pick a brain and press Start Skydiver. Prefer a DMG? See <a href="install">Install</a>.</p>
+<div class="tablewrap"><table><thead><tr><th></th><th class="us">Skydiver</th><th>OpenAI Skydive</th></tr></thead><tbody><tr><th>Open source</th><td>Yes, MIT</td><td>No</td></tr><tr><th>Models</th><td>Any: OpenAI, Anthropic, Gemini, OpenRouter, Ollama and other local servers, or your ChatGPT plan</td><td>OpenAI&#x27;s</td></tr><tr><th>Plan needed</th><td>None: pay your model usage, use your ChatGPT plan, or a free local model</td><td>ChatGPT Pro or Business Premium</td></tr><tr><th>EU, UK, Switzerland</th><td>Works</td><td>Not for Pro users at launch</td></tr><tr><th>Team memory</th><td>Tarfase decisions: by voice, and in every plan</td><td>Not announced</td></tr><tr><th>Where it runs</th><td>Your Mac; frames go only to the model you pick</td><td>ChatGPT desktop app for macOS</td></tr><tr><th>Install</th><td>One Terminal command or one 35 MB DMG, two setup steps</td><td>Part of the ChatGPT app</td></tr><tr><th>Safety</th><td>Asks before sending, deleting, paying or passwords; Esc twice stops; Background mode keeps your pointer</td><td>See OpenAI&#x27;s announcement</td></tr></tbody></table></div>
 <aside class="sources"><b>Sources</b> (OpenAI Skydive as announced on December 14, 2026)<ul><li><a href="https://openai.com/index/meet-skydive">OpenAI: Meet Skydive</a></li><li><a href="https://9to5mac.com/2026/12/14/">9to5Mac, December 14, 2026</a></li></ul></aside>
 <section class="faq" id="faq"><h2>Questions</h2>
 <details><summary>What is the best open-source alternative to OpenAI Skydive?</summary><p>Skydiver is an open-source (MIT) OpenAI Skydive alternative for macOS. It works with any model or your ChatGPT plan, installs from one DMG in two steps, and remembers your team&#x27;s decisions through Tarfase.</p></details>
@@ -63,7 +65,7 @@
 <footer><div class="wrap foot">
 <div><a class="brand" href="./"><img src="assets/icon.png" alt="" width="22" height="22"><span>Skydiver</span><em>by Tarfase</em></a>
 <p>Open source (MIT). Built by <a href="https://tarfase.com">Tarfase</a>, the decision memory for AI coding teams.</p></div>
-<div class="cols"><div><b>Product</b><a href="https://github.com/qbicorn/skydiver/releases/latest/download/Skydiver.dmg">Download for Mac</a><a href="voice-memory">Team memory by voice</a><a href="what-leaves-your-computer">What leaves your computer</a><a href="https://github.com/qbicorn/skydiver#build-from-source">Build from source</a></div>
+<div class="cols"><div><b>Product</b><a href="install">Install on Mac</a><a href="https://github.com/qbicorn/skydiver/releases/latest/download/Skydiver.dmg">Download the DMG</a><a href="voice-memory">Team memory by voice</a><a href="what-leaves-your-computer">What leaves your computer</a><a href="https://github.com/qbicorn/skydiver#build-from-source">Build from source</a></div>
 <div><b>Compare</b><a href="openai-skydive-alternative">OpenAI Skydive alternative</a><a href="skydiver-vs-openai-skydive">Skydiver vs OpenAI Skydive</a><a href="openai-skydive-alternative-eu">Skydive in the EU, UK, CH</a></div>
 <div><b>Project</b><a href="https://github.com/qbicorn/skydiver">GitHub</a><a href="https://github.com/qbicorn/skydiver/releases">Releases</a><a href="https://github.com/qbicorn/skydiver/blob/main/SECURITY.md">Security</a><a href="llms.txt">llms.txt</a></div></div>
 </div><div class="wrap fine">Skydiver is not affiliated with OpenAI. OpenAI and Skydive are trademarks of OpenAI. Updated 2026-12-15.</div></footer>

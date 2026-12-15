@@ -40,9 +40,12 @@ td{color:var(--ink2)}thead .us{color:var(--lime)}
 .faq summary::-webkit-details-marker{display:none}.faq summary:after{content:"+";float:right;color:var(--lime)}.faq details[open] summary:after{content:"\2212"}
 .faq p{color:var(--ink2);margin:10px 0 0}
 .prose{padding:56px 24px 24px;max-width:860px}.prose p,.prose li{color:var(--ink2)}.prose li b,.prose p b{color:var(--ink)}.prose h2{margin-top:44px;font-size:28px}
-.final{text-align:center}.final .cta{justify-content:center}.final h2{font-size:clamp(30px,4vw,48px)}
+.install{display:flex;align-items:center;gap:12px;background:var(--bg2);border:1px solid rgba(195,245,60,.35);border-radius:12px;padding:14px 18px;margin:28px 0 0;max-width:640px;overflow:auto}
+.install .prompt{font-family:"Geist Mono",monospace;color:var(--lime)}.install .cmd{background:none;border:0;padding:0;font-size:15px;white-space:nowrap;user-select:all;-webkit-user-select:all;color:var(--ink)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:18px 0}.steps code{word-break:break-all}
+.final .install{margin-left:auto;margin-right:auto}.final{text-align:center}.final .cta{justify-content:center}.final h2{font-size:clamp(30px,4vw,48px)}
 footer{border-top:1px solid var(--line);margin-top:40px;padding:44px 0 28px}.foot{display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap}
 .foot p{color:var(--ink3);font-size:14px;max-width:34ch}.cols{display:flex;gap:48px;flex-wrap:wrap}.cols div{display:flex;flex-direction:column;gap:8px;font-size:14px}
 .cols b{font-weight:600;margin-bottom:4px}.cols a{color:var(--ink2);text-decoration:none}.cols a:hover{color:var(--lime)}
 .fine{color:var(--ink3);font-size:12px;margin-top:28px}
-@media(max-width:860px){.grid,.two,.split{grid-template-columns:1fr}nav a:not(.btn){display:none}.hero{padding-top:44px}}
+@media(max-width:860px){.grid,.two,.split,.steps{grid-template-columns:1fr}nav a:not(.btn){display:none}.hero{padding-top:44px}}

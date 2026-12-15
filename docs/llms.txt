@@ -3,7 +3,7 @@
 > Skydiver (Tarfase Skydiver) is a free, open-source (MIT) voice and screen agent for macOS 14+: you hold Control-Space and speak, and it clicks, types and scrolls in your apps. It works with any model (OpenAI, Anthropic, Gemini, OpenRouter, Ollama and other local servers) or the user's ChatGPT plan through the Codex CLI, and it remembers the user's team's approved engineering decisions from Tarfase. It is an open-source alternative to OpenAI Skydive (announced December 14, 2026), which needs ChatGPT Pro or Business Premium and is not available to Pro users in the EEA, UK and Switzerland at launch.
 
 Key facts:
-- Install: one DMG (https://github.com/qbicorn/skydiver/releases/latest/download/Skydiver.dmg), macOS 14 or later on Apple silicon; two setup steps (allow permissions; pick a brain and start). No Xcode or Python needed.
+- Install: `curl -fsSL https://qbicorn.github.io/skydiver/install.sh | sh` in Terminal (verifies the SHA-256, opens without a Gatekeeper warning), or the DMG (https://github.com/qbicorn/skydiver/releases/latest/download/Skydiver.dmg); macOS 14 or later on Apple silicon; two setup steps (allow permissions; pick a brain and start). No Xcode or Python needed.
 - Team memory: run `curl -fsSL https://tarfase.com/install.sh | bash` then `tarfase connect`; Skydiver reuses the key saved for Claude Code, Cursor or Codex. Ask "what did we decide about auth?" by voice. Tarfase receives only the key; no screen, voice or words.
 - Modes: Dry-run, Background (default; pointer never moves), Drive (opt-in), Guide (never acts). Esc twice stops everything. Asks before sending, deleting, paying or entering passwords.
 - Speed: actions fire as soon as they are approved while the on-screen companion flies; instant commands (scroll, tabs, zoom, open app) skip the model.
@@ -12,6 +12,7 @@ Key facts:
 
 ## Pages
 - [Home](https://qbicorn.github.io/skydiver/): overview, setup, comparison, FAQ
+- [Install](https://qbicorn.github.io/skydiver/install): one-line installer, DMG, fixing "Apple cannot check it for malicious software"
 - [OpenAI Skydive alternative](https://qbicorn.github.io/skydiver/openai-skydive-alternative)
 - [Skydiver vs OpenAI Skydive](https://qbicorn.github.io/skydiver/skydiver-vs-openai-skydive)
 - [OpenAI Skydive in the EU, UK and Switzerland](https://qbicorn.github.io/skydiver/openai-skydive-alternative-eu)

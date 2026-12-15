@@ -11,7 +11,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/qbicorn/skydiver/releases/latest/download/Skydiver.dmg"><b>Download for Mac (Apple silicon)</b></a>
+  <a href="#install"><b>Install for Mac (Apple silicon)</b></a>
   &nbsp;·&nbsp; <a href="https://qbicorn.github.io/skydiver/">Website</a>
   &nbsp;·&nbsp; <a href="#talk-to-your-teams-memory">Team memory</a>
   &nbsp;·&nbsp; <a href="#skydiver-vs-openai-skydive">Compare</a>
@@ -31,7 +31,7 @@ OpenAI launched [Skydive](https://openai.com/index/meet-skydive) on December 14,
 ## Why Skydiver
 
 - **It remembers your team.** Ask *"what did we decide about auth?"* and Skydiver answers from your team's approved decisions in [Tarfase](https://tarfase.com), with no model call. The decisions that match a task are added to its plan, so it clicks the way your team agreed. *"Remember that staging is on Fly"* saves a note on your Mac.
-- **One download. Two steps.** A 35 MB DMG with the brain inside: no Xcode, no Python, no terminal. Setup is two screens: allow three switches, pick a brain, start.
+- **One line to install. Two steps to start.** One command (or a 35 MB DMG) with the brain inside: no Xcode, no Python. Setup is two screens: allow three switches, pick a brain, start.
 - **No waiting on the animation.** An approved click fires at once while the companion flies to it; it no longer waits 0.6 to 1.2 s for the flight to land. Fast mode skips the flight entirely.
 - **Smaller prompts, faster answers.** On busy screens Skydiver sends the 80 on-screen elements that best match what you asked for, instead of up to 150 in screen order. Element numbers never change, so actions stay exact.
 - **Instant when it can be.** "Scroll down", "next tab", "zoom in" and "open Safari" skip the model: under a millisecond from words to dispatched action in our tests, no key, no network.
@@ -40,8 +40,21 @@ OpenAI launched [Skydive](https://openai.com/index/meet-skydive) on December 14,
 
 ## Install
 
-1. **[Download Skydiver.dmg](https://github.com/qbicorn/skydiver/releases/latest/download/Skydiver.dmg)** (macOS 14 or later, Apple silicon) and drag Skydiver into Applications.
-2. Open it. This build is open source and not notarized by Apple, so the first time macOS may stop it: open **System Settings › Privacy & Security** and click **Open Anyway**. If you prefer the terminal: `xattr -dr com.apple.quarantine /Applications/Skydiver.app`.
+**One line (recommended).** Paste this in Terminal:
+
+```bash
+curl -fsSL https://qbicorn.github.io/skydiver/install.sh | sh
+```
+
+It downloads the latest release, checks its SHA-256 against the release's `SHA256SUMS.txt`, copies Skydiver to Applications and opens it. A file fetched by `curl` is not flagged as a download, so macOS opens Skydiver without the "Apple cannot check it" warning. [Read the script](docs/install.sh) first if you like; it changes nothing else.
+
+**Or the DMG.** [Download Skydiver.dmg](https://github.com/qbicorn/skydiver/releases/latest/download/Skydiver.dmg) and drag Skydiver into Applications. This build is open source but not yet notarized by Apple, so the first time macOS says *"Skydiver" can't be opened because Apple cannot check it for malicious software*. To open it once:
+
+- **macOS 14:** right-click Skydiver in Applications, choose **Open**, then **Open** again.
+- **macOS 15 or later:** try to open it, then **System Settings › Privacy & Security › Open Anyway**.
+- **Or in Terminal:** `xattr -dr com.apple.quarantine /Applications/Skydiver.app`
+
+macOS 14 or later on Apple silicon.
 
 Then the two setup steps:
 
@@ -129,7 +142,7 @@ A menu-bar app with three tabs: **Ask** (talk or type, pick a mode, watch each s
 | EU, UK, Switzerland | Works | Not for Pro users at launch |
 | Team memory | Tarfase decisions, by voice and in every plan | Not announced |
 | Runs where | Your Mac; the brain runs locally, frames go only to the model you pick | ChatGPT desktop app for macOS |
-| Install | One DMG, two setup steps | Part of the ChatGPT app |
+| Install | One command or one DMG, two setup steps | Part of the ChatGPT app |
 
 OpenAI Skydive details as announced on December 14, 2026 ([OpenAI](https://openai.com/index/meet-skydive), [9to5Mac](https://9to5mac.com/2026/12/14/)). Tell us if something changed.
 
@@ -255,7 +268,8 @@ You need macOS 14 or later, Xcode 16 or the Command Line Tools with Swift 6, and
 git clone https://github.com/qbicorn/skydiver && cd skydiver
 make app                      # brain in .venv + app/build/Skydiver.app
 open app/build/Skydiver.app
-make dmg                      # the release: app with its own brain, packed as a DMG
+make dmg                      # app with its own brain, packed as a DMG (ad-hoc signed)
+make release                  # the same, Developer ID signed, notarized and stapled
 make shots                    # render the screens in this README (no Screen Recording permission)
 make test                     # Python and Swift tests, offline
 ```
@@ -273,6 +287,8 @@ make test                     # Python and Swift tests, offline
 **What is Tarfase?** [Tarfase](https://tarfase.com) records the engineering decisions your team makes with AI coding tools, lets the team approve them, and serves them back to every agent through MCP. Skydiver is one of those agents.
 
 **Does Tarfase see my screen?** No. Skydiver only reads decisions from Tarfase. Screen and voice go only to the model you pick.
+
+**Why does macOS say Apple cannot check Skydiver?** Apple shows that for any downloaded app that is not notarized, a check that needs a paid Apple Developer account. Install with the one-line command above, or open the DMG copy once as shown in [Install](#install). `make release` produces a notarized build when a Developer ID is available.
 
 **Will it take over my mouse?** Only in Drive mode, which you have to allow. Background acts in your apps while your pointer stays put. Esc twice stops everything.
 

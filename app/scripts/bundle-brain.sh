@@ -52,9 +52,23 @@ rm -rf "$LIB"/site-packages/pip "$LIB"/site-packages/pip-*.dist-info
 
 echo "==> sign every binary (ad-hoc unless SKYDIVER_SIGN_ID is set)"
 SIGN_ID="${SKYDIVER_SIGN_ID:--}"
-find "$DEST" -type f \( -name "*.so" -o -name "*.dylib" -o -perm -u+x \) | while read -r f; do
-  if file "$f" | grep -q "Mach-O"; then codesign --force --sign "$SIGN_ID" "$f" 2>/dev/null; fi
-done
+BRAIN_ENTS="app/Resources/Brain.entitlements"
+if [ "$SIGN_ID" = "-" ]; then
+  find "$DEST" -type f \( -name "*.so" -o -name "*.dylib" -o -perm -u+x \) | while read -r f; do
+    if file "$f" | grep -q "Mach-O"; then codesign --force --sign - "$f" 2>/dev/null; fi
+  done
+else
+  # Notarization: every Mach-O needs the Developer ID, the hardened runtime
+  # and a secure timestamp. Libraries first, then the executables.
+  find "$DEST" -type f \( -name "*.so" -o -name "*.dylib" \) | while read -r f; do
+    if file "$f" | grep -q "Mach-O"; then codesign --force --options runtime --timestamp --sign "$SIGN_ID" "$f"; fi
+  done
+  find "$DEST" -type f -perm -u+x ! -name "*.so" ! -name "*.dylib" | while read -r f; do
+    if file "$f" | grep -q "Mach-O"; then
+      codesign --force --options runtime --timestamp --entitlements "$BRAIN_ENTS" --sign "$SIGN_ID" "$f"
+    fi
+  done
+fi
 
 echo "==> smoke test"
 "$PY" -I -B -m skydiver.cli --version

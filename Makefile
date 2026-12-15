@@ -2,13 +2,14 @@
 PY := .venv/bin/python
 CLI := $(PY) -m skydiver.cli
 
-.PHONY: app app-debug app-stable brain-only open brain doctor demo test test-python test-swift clean help dmg shots
+.PHONY: release app app-debug app-stable brain-only open brain doctor demo test test-python test-swift clean help dmg shots
 
 help:
 	@echo "make app         Python brain + Skydiver.app in one go (scripts/install.sh)"
 	@echo "make app-debug   same, with a faster debug build of the app"
 	@echo "make app-stable  same, signed with a local identity so rebuilds keep macOS permissions"
-	@echo "make dmg         release Skydiver.app with its own brain, packed as a DMG (no Python needed to run it)"
+	@echo "make dmg         Skydiver.app with its own brain, packed as a DMG (ad-hoc signed)"
+	@echo "make release     the same, signed with your Developer ID, notarized and stapled"
 	@echo "make shots       render the app's screens to docs/assets (no screen recording permission)"
 	@echo "make open        open app/build/Skydiver.app"
 	@echo "make doctor      check permissions, keys and models, with fixes in plain words"
@@ -32,6 +33,9 @@ brain-only:
 
 open:
 	open app/build/Skydiver.app
+
+release:
+	app/scripts/release.sh
 
 dmg:
 	app/scripts/bundle.sh

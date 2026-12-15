@@ -19,6 +19,7 @@ DOCS = ROOT / "docs"
 SITE = "https://qbicorn.github.io/skydiver/"
 REPO = "https://github.com/qbicorn/skydiver"
 DMG = REPO + "/releases/latest/download/Skydiver.dmg"
+INSTALL = "curl -fsSL https://qbicorn.github.io/skydiver/install.sh | sh"
 TARFASE = "https://tarfase.com"
 UPDATED = "2026-12-15"
 VERSION = "1.0.0"
@@ -86,13 +87,13 @@ def faq_html(items):
 
 NAV = f"""<header class="nav"><div class="wrap navin">
 <a class="brand" href="./"><img src="assets/icon.png" alt="" width="26" height="26"><span>Skydiver</span><em>by Tarfase</em></a>
-<nav><a href="voice-memory">Memory</a><a href="skydiver-vs-openai-skydive">Compare</a><a href="openai-skydive-alternative-eu">EU</a><a href="{REPO}">GitHub</a><a class="btn small lime" href="{DMG}">Download</a></nav>
+<nav><a href="install">Install</a><a href="voice-memory">Memory</a><a href="skydiver-vs-openai-skydive">Compare</a><a href="openai-skydive-alternative-eu">EU</a><a href="{REPO}">GitHub</a><a class="btn small lime" href="install">Get Skydiver</a></nav>
 </div></header>"""
 
 FOOT = f"""<footer><div class="wrap foot">
 <div><a class="brand" href="./"><img src="assets/icon.png" alt="" width="22" height="22"><span>Skydiver</span><em>by Tarfase</em></a>
 <p>Open source (MIT). Built by <a href="{TARFASE}">Tarfase</a>, the decision memory for AI coding teams.</p></div>
-<div class="cols"><div><b>Product</b><a href="{DMG}">Download for Mac</a><a href="voice-memory">Team memory by voice</a><a href="what-leaves-your-computer">What leaves your computer</a><a href="{REPO}#build-from-source">Build from source</a></div>
+<div class="cols"><div><b>Product</b><a href="install">Install on Mac</a><a href="{DMG}">Download the DMG</a><a href="voice-memory">Team memory by voice</a><a href="what-leaves-your-computer">What leaves your computer</a><a href="{REPO}#build-from-source">Build from source</a></div>
 <div><b>Compare</b><a href="openai-skydive-alternative">OpenAI Skydive alternative</a><a href="skydiver-vs-openai-skydive">Skydiver vs OpenAI Skydive</a><a href="openai-skydive-alternative-eu">Skydive in the EU, UK, CH</a></div>
 <div><b>Project</b><a href="{REPO}">GitHub</a><a href="{REPO}/releases">Releases</a><a href="{REPO}/blob/main/SECURITY.md">Security</a><a href="llms.txt">llms.txt</a></div></div>
 </div><div class="wrap fine">Skydiver is not affiliated with OpenAI. OpenAI and Skydive are trademarks of OpenAI. Updated {UPDATED}.</div></footer>"""
@@ -147,7 +148,7 @@ COMPARE_ROWS = [
     ("EU, UK, Switzerland", "Works", "Not for Pro users at launch"),
     ("Team memory", "Tarfase decisions: by voice, and in every plan", "Not announced"),
     ("Where it runs", "Your Mac; frames go only to the model you pick", "ChatGPT desktop app for macOS"),
-    ("Install", "One 35 MB DMG, two setup steps", "Part of the ChatGPT app"),
+    ("Install", "One Terminal command or one 35 MB DMG, two setup steps", "Part of the ChatGPT app"),
     ("Safety", "Asks before sending, deleting, paying or passwords; Esc twice stops; Background mode keeps your pointer", "See OpenAI's announcement"),
 ]
 
@@ -157,8 +158,9 @@ def compare_table():
     return f'<div class="tablewrap"><table><thead><tr><th></th><th class="us">Skydiver</th><th>OpenAI Skydive</th></tr></thead><tbody>{rows}</tbody></table></div>'
 
 
-CTA = f"""<div class="cta"><a class="btn lime" href="{DMG}">Download for Mac</a><a class="btn ghost" href="{REPO}">Star on GitHub</a></div>
-<p class="note">macOS 14 or later, Apple silicon. Free and open source (MIT).</p>"""
+CTA = f"""<div class="install"><span class="prompt">$</span><code class="cmd">{esc(INSTALL)}</code></div>
+<div class="cta"><a class="btn lime" href="install">Install for Mac</a><a class="btn ghost" href="{DMG}">Download DMG</a><a class="btn ghost" href="{REPO}">Star on GitHub</a></div>
+<p class="note">Paste the line in Terminal: it checks the SHA-256 and opens Skydiver, no Gatekeeper warning. macOS 14+, Apple silicon. Free and open source (MIT).</p>"""
 
 MEMORY_CMDS = """<pre><code>curl -fsSL https://tarfase.com/install.sh | bash
 tarfase connect</code></pre>"""
@@ -174,7 +176,10 @@ INDEX_FAQ = [
     ("What does team memory do?", "Connect Tarfase once with tarfase connect. Then ask out loud, for example 'what did we decide about auth?', "
      "and Skydiver answers from your team's approved decisions. Decisions that match a task are added to its plan."),
     ("Does Tarfase see my screen?", "No. Skydiver only reads decisions from Tarfase. Your screen and voice go only to the model you pick."),
-    ("Do I need Xcode or Python?", "No. The DMG includes the app and its brain. Setup is two steps."),
+    ("Do I need Xcode or Python?", "No. The one-line installer and the DMG include the app and its brain. Setup is two steps."),
+    ("Why does macOS say Apple cannot check Skydiver for malicious software?", "Apple shows that for downloaded apps that are not notarized. "
+     "Install with the one-line Terminal command, which checks the SHA-256 and opens Skydiver without the warning, or open the DMG copy once: "
+     "right-click, Open on macOS 14; System Settings, Privacy & Security, Open Anyway on macOS 15 or later."),
     ("Windows or Linux?", "Not yet. Skydiver runs on macOS 14 or later. An experimental Windows command line exists for contributors."),
 ]
 
@@ -182,7 +187,7 @@ INDEX_FAQ = [
 def index():
     cards = [
         ("It remembers your team", "Ask “what did we decide about auth?” and get your team’s approved decision from Tarfase, with no model call. Matching decisions shape every plan."),
-        ("One download, two steps", "A 35 MB DMG with the brain inside. No Xcode, no Python, no terminal. Allow three switches, pick a brain, start."),
+        ("One line, two steps", "One Terminal command installs it, brain included. No Xcode, no Python, no Gatekeeper warning. Allow three switches, pick a brain, start."),
         ("Acts at once", "An approved click fires immediately while the companion flies to it. No 0.6–1.2 s wait for the animation."),
         ("Smaller prompts", "On busy screens it sends the 80 on-screen elements that best match your request, not 150 in screen order."),
         ("Any model", "OpenAI, Anthropic, Gemini, OpenRouter, Ollama and local servers, or your ChatGPT plan through the Codex CLI."),
@@ -257,8 +262,9 @@ def alternative():
 <li><b>Background mode:</b> acts inside another app while your pointer stays where it is.</li>
 <li><b>Accessibility first:</b> presses on-screen elements by number instead of guessing pixels, and re-checks them before acting.</li>
 <li><b>Local brain:</b> the planner loop, safety gate and task list run on your Mac; frames go only to the model you choose.</li></ul>
-<h2>Install in two steps</h2>
-<ol><li><a href="{DMG}">Download Skydiver.dmg</a> and drag it into Applications.</li><li>Allow three switches, pick a brain, press Start Skydiver.</li></ol>
+<h2>Install in one line</h2>
+<pre><code>{esc(INSTALL)}</code></pre>
+<p>Then allow three switches, pick a brain and press Start Skydiver. Prefer a DMG? See <a href="install">Install</a>.</p>
 {compare_table()}
 {sources_html()}
 {faq_html(faq)}
@@ -394,6 +400,61 @@ def privacy():
                 body, ld=[faq_ld(faq), crumbs_ld("What leaves your computer", "what-leaves-your-computer")])
 
 
+def install():
+    faq = [
+        ("“Skydiver” can’t be opened because Apple cannot check it for malicious software. What do I do?",
+         "Apple shows this for downloaded apps that are not notarized. Use the one-line installer, or open the DMG copy once: on macOS 14 "
+         "right-click Skydiver in Applications and choose Open; on macOS 15 or later open System Settings, Privacy & Security and click Open Anyway. "
+         "Or run xattr -dr com.apple.quarantine /Applications/Skydiver.app in Terminal."),
+        ("Is the one-line installer safe?", "It is a short shell script in the Skydiver repository. It downloads the latest release from GitHub, "
+         "compares its SHA-256 with the release's SHA256SUMS.txt, copies Skydiver.app to Applications and opens it. It changes nothing else. "
+         "Read it at qbicorn.github.io/skydiver/install.sh before you run it."),
+        ("Why no warning with the installer?", "macOS flags files a browser downloads and checks them on first open. A file fetched by curl is not "
+         "flagged, so there is nothing to check; the installer verifies the checksum itself instead."),
+        ("Will Skydiver be notarized?", "The build pipeline supports it: make release signs with a Developer ID, notarizes with Apple and staples "
+         "the ticket. Notarized releases need an Apple Developer account."),
+        ("How do I update?", "Run the same line again. It quits the running Skydiver and installs the latest release."),
+        ("How do I uninstall?", "Quit Skydiver and move /Applications/Skydiver.app to the Trash. Optional: delete ~/.skydiver (your notes and settings)."),
+    ]
+    body = f"""
+<article class="wrap prose">
+<p class="eyebrow">Install</p>
+<h1>Install Skydiver on your Mac</h1>
+<p class="lede">macOS 14 or later, Apple silicon. Two ways: one line in Terminal (no warnings), or the DMG.</p>
+<h2>1. One line (recommended)</h2>
+<p>Open <b>Terminal</b> (Spotlight: ⌘ Space, type Terminal) and paste:</p>
+<div class="install"><span class="prompt">$</span><code class="cmd">{esc(INSTALL)}</code></div>
+<p>It downloads the latest release from GitHub, checks the SHA-256, copies Skydiver to Applications and opens it. No Gatekeeper warning, nothing else changed. <a href="install.sh">Read the script</a>.</p>
+<h2>2. Or the DMG</h2>
+<p><a href="{DMG}">Download Skydiver.dmg</a> (35 MB) and drag Skydiver into Applications. This build is not yet notarized by Apple, so the first open shows <i>“Skydiver” can’t be opened because Apple cannot check it for malicious software</i>. Open it once:</p>
+<div class="steps">
+<div class="card"><h3>macOS 14</h3><p>Right-click Skydiver in Applications, choose <b>Open</b>, then <b>Open</b> again.</p></div>
+<div class="card"><h3>macOS 15 or later</h3><p>Try to open it, then <b>System Settings › Privacy &amp; Security</b>, scroll down, <b>Open Anyway</b>.</p></div>
+<div class="card"><h3>Terminal</h3><p><code>xattr -dr com.apple.quarantine /Applications/Skydiver.app</code></p></div>
+</div>
+<p>After that it opens normally. Verify the download with <code>shasum -a 256 Skydiver.dmg</code> against <a href="{REPO}/releases/latest/download/SHA256SUMS.txt">SHA256SUMS.txt</a>.</p>
+<h2>3. Two setup steps</h2>
+<div class="two"><figure><img class="shot" src="assets/screens/onboarding-allow.png" alt="Setup step 1 of 2: Microphone, Screen Recording and Accessibility on one screen." loading="lazy"><figcaption><b>Allow.</b> Three switches on one screen.</figcaption></figure>
+<figure><img class="shot" src="assets/screens/onboarding-start.png" alt="Setup step 2 of 2: pick a brain, Tarfase memory, Start Skydiver." loading="lazy"><figcaption><b>Start.</b> Pick a brain, switch on memory, start.</figcaption></figure></div>
+<p>Then hold <kbd>⌃</kbd> <kbd>Space</kbd> in any app and talk. Connect team memory with <a href="voice-memory"><code>tarfase connect</code></a>.</p>
+<p>Intel Mac? <a href="{REPO}#build-from-source">Build from source</a>.</p>
+{faq_html(faq)}
+</article>"""
+    howto = {
+        "@context": "https://schema.org", "@type": "HowTo", "name": "Install Skydiver on a Mac",
+        "step": [
+            {"@type": "HowToStep", "name": "Open Terminal", "text": "Open Terminal from Spotlight."},
+            {"@type": "HowToStep", "name": "Run the installer", "text": INSTALL},
+            {"@type": "HowToStep", "name": "Allow", "text": "Allow Microphone, Screen Recording and Accessibility."},
+            {"@type": "HowToStep", "name": "Start", "text": "Pick a brain, switch on Tarfase memory and press Start Skydiver."},
+        ],
+    }
+    return page("install", "Install Skydiver on Mac: one line, no Gatekeeper warning",
+                "Install Skydiver with one Terminal command (checks the SHA-256, no Gatekeeper warning), or open the DMG. "
+                "Fix “Apple cannot check it for malicious software” on macOS 14 and 15.",
+                body, ld=[APP, howto, faq_ld(faq), crumbs_ld("Install", "install")])
+
+
 CSS = """@font-face{font-family:Geist;src:url(fonts/Geist-Regular.ttf) format("truetype");font-weight:400;font-display:swap}
 @font-face{font-family:Geist;src:url(fonts/Geist-Medium.ttf) format("truetype");font-weight:500;font-display:swap}
 @font-face{font-family:Geist;src:url(fonts/Geist-SemiBold.ttf) format("truetype");font-weight:600 700;font-display:swap}
@@ -436,18 +497,22 @@ td{color:var(--ink2)}thead .us{color:var(--lime)}
 .faq summary::-webkit-details-marker{display:none}.faq summary:after{content:"+";float:right;color:var(--lime)}.faq details[open] summary:after{content:"\\2212"}
 .faq p{color:var(--ink2);margin:10px 0 0}
 .prose{padding:56px 24px 24px;max-width:860px}.prose p,.prose li{color:var(--ink2)}.prose li b,.prose p b{color:var(--ink)}.prose h2{margin-top:44px;font-size:28px}
-.final{text-align:center}.final .cta{justify-content:center}.final h2{font-size:clamp(30px,4vw,48px)}
+.install{display:flex;align-items:center;gap:12px;background:var(--bg2);border:1px solid rgba(195,245,60,.35);border-radius:12px;padding:14px 18px;margin:28px 0 0;max-width:640px;overflow:auto}
+.install .prompt{font-family:"Geist Mono",monospace;color:var(--lime)}.install .cmd{background:none;border:0;padding:0;font-size:15px;white-space:nowrap;user-select:all;-webkit-user-select:all;color:var(--ink)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:18px 0}.steps code{word-break:break-all}
+.final .install{margin-left:auto;margin-right:auto}.final{text-align:center}.final .cta{justify-content:center}.final h2{font-size:clamp(30px,4vw,48px)}
 footer{border-top:1px solid var(--line);margin-top:40px;padding:44px 0 28px}.foot{display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap}
 .foot p{color:var(--ink3);font-size:14px;max-width:34ch}.cols{display:flex;gap:48px;flex-wrap:wrap}.cols div{display:flex;flex-direction:column;gap:8px;font-size:14px}
 .cols b{font-weight:600;margin-bottom:4px}.cols a{color:var(--ink2);text-decoration:none}.cols a:hover{color:var(--lime)}
 .fine{color:var(--ink3);font-size:12px;margin-top:28px}
-@media(max-width:860px){.grid,.two,.split{grid-template-columns:1fr}nav a:not(.btn){display:none}.hero{padding-top:44px}}
+@media(max-width:860px){.grid,.two,.split,.steps{grid-template-columns:1fr}nav a:not(.btn){display:none}.hero{padding-top:44px}}
 """
 
 
 def main() -> None:
     pages = {
         "index.html": index(),
+        "install.html": install(),
         "openai-skydive-alternative.html": alternative(),
         "skydiver-vs-openai-skydive.html": versus(),
         "openai-skydive-alternative-eu.html": eu(),
@@ -472,7 +537,7 @@ def main() -> None:
 > Skydiver (Tarfase Skydiver) is a free, open-source (MIT) voice and screen agent for macOS 14+: you hold Control-Space and speak, and it clicks, types and scrolls in your apps. It works with any model (OpenAI, Anthropic, Gemini, OpenRouter, Ollama and other local servers) or the user's ChatGPT plan through the Codex CLI, and it remembers the user's team's approved engineering decisions from Tarfase. It is an open-source alternative to OpenAI Skydive (announced December 14, 2026), which needs ChatGPT Pro or Business Premium and is not available to Pro users in the EEA, UK and Switzerland at launch.
 
 Key facts:
-- Install: one DMG ({DMG}), macOS 14 or later on Apple silicon; two setup steps (allow permissions; pick a brain and start). No Xcode or Python needed.
+- Install: `{INSTALL}` in Terminal (verifies the SHA-256, opens without a Gatekeeper warning), or the DMG ({DMG}); macOS 14 or later on Apple silicon; two setup steps (allow permissions; pick a brain and start). No Xcode or Python needed.
 - Team memory: run `curl -fsSL https://tarfase.com/install.sh | bash` then `tarfase connect`; Skydiver reuses the key saved for Claude Code, Cursor or Codex. Ask "what did we decide about auth?" by voice. Tarfase receives only the key; no screen, voice or words.
 - Modes: Dry-run, Background (default; pointer never moves), Drive (opt-in), Guide (never acts). Esc twice stops everything. Asks before sending, deleting, paying or entering passwords.
 - Speed: actions fire as soon as they are approved while the on-screen companion flies; instant commands (scroll, tabs, zoom, open app) skip the model.
@@ -481,6 +546,7 @@ Key facts:
 
 ## Pages
 - [Home]({SITE}): overview, setup, comparison, FAQ
+- [Install]({SITE}install): one-line installer, DMG, fixing "Apple cannot check it for malicious software"
 - [OpenAI Skydive alternative]({SITE}openai-skydive-alternative)
 - [Skydiver vs OpenAI Skydive]({SITE}skydiver-vs-openai-skydive)
 - [OpenAI Skydive in the EU, UK and Switzerland]({SITE}openai-skydive-alternative-eu)
