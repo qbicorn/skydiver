@@ -294,6 +294,12 @@ make test                     # Python and Swift tests, offline
 
 **Windows or Linux?** Not yet. Skydiver is macOS 14 or later; an experimental Windows command line lives in `clients/` for contributors.
 
+## More from Tarfase
+
+- **[Tarfase Switch](https://github.com/qbicorn/tarfase-switch)**: one desktop app to switch API providers, MCP servers, skills and prompts across Claude Code, Codex, Gemini CLI and more, connected to your team's decisions.
+- **[Tarfase](https://tarfase.com)**: the decision memory behind Skydiver's team memory.
+- **[All Tarfase open source](https://qbicorn.github.io/)**
+
 ## Credits and license
 
 MIT. See [LICENSE](LICENSE). Skydiver is built by [Tarfase](https://tarfase.com) on the MIT-licensed work of the Freefall contributors, whose copyright notice is kept in [LICENSE](LICENSE). Geist and Geist Mono are by Vercel under the SIL Open Font License (`app/Resources/Fonts/OFL.txt`). The optional pointer lane talks to [Dexter-1](https://huggingface.co/SteelmanLabs/Dexter-1-0.8B) (Apache 2.0), which is not bundled.
