@@ -28,7 +28,10 @@ SOURCES = [
     ("9to5Mac, December 14, 2026", "https://9to5mac.com/2026/12/14/"),
 ]
 
-ORG = {"@type": "Organization", "name": "Tarfase", "url": TARFASE}
+ORG = {"@type": "Organization", "name": "Tarfase", "url": TARFASE,
+       "sameAs": ["https://github.com/qbicorn"]}
+WEBSITE = {"@context": "https://schema.org", "@type": "WebSite", "name": "Tarfase Skydiver",
+           "alternateName": ["Skydiver", "Skydiver by Tarfase"], "url": SITE, "publisher": ORG}
 APP = {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
@@ -45,6 +48,7 @@ APP = {
     "downloadUrl": DMG,
     "codeRepository": REPO,
     "url": SITE,
+    "sameAs": [REPO],
     "image": SITE + "assets/social-preview.png",
     "screenshot": [SITE + "assets/screens/popover-memory.png", SITE + "assets/screens/onboarding-start.png"],
     "author": ORG,
@@ -95,12 +99,15 @@ FOOT = f"""<footer><div class="wrap foot">
 <p>Open source (MIT). Built by <a href="{TARFASE}">Tarfase</a>, the decision memory for AI coding teams.</p></div>
 <div class="cols"><div><b>Product</b><a href="install">Install on Mac</a><a href="{DMG}">Download the DMG</a><a href="voice-memory">Team memory by voice</a><a href="what-leaves-your-computer">What leaves your computer</a><a href="{REPO}#build-from-source">Build from source</a></div>
 <div><b>Compare</b><a href="openai-skydive-alternative">OpenAI Skydive alternative</a><a href="skydiver-vs-openai-skydive">Skydiver vs OpenAI Skydive</a><a href="openai-skydive-alternative-eu">Skydive in the EU, UK, CH</a></div>
+<div><b>Tarfase</b><a href="{TARFASE}">Tarfase: decision memory</a><a href="https://github.com/qbicorn/tarfase-switch">Tarfase Switch</a><a href="https://qbicorn.github.io/">All Tarfase open source</a></div>
 <div><b>Project</b><a href="{REPO}">GitHub</a><a href="{REPO}/releases">Releases</a><a href="{REPO}/blob/main/SECURITY.md">Security</a><a href="llms.txt">llms.txt</a></div></div>
 </div><div class="wrap fine">Skydiver is not affiliated with OpenAI. OpenAI and Skydive are trademarks of OpenAI. Updated {UPDATED}.</div></footer>"""
 
 
 def page(slug, title, description, body, ld=(), h1=None):
     url = SITE + slug
+    if "Tarfase Skydiver" not in title:
+        title = f"{title} · Tarfase Skydiver"
     lds = "\n".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in ld)
     return f"""<!doctype html>
 <html lang="en">
@@ -114,7 +121,7 @@ def page(slug, title, description, body, ld=(), h1=None):
 <link rel="stylesheet" href="assets/site.css">
 <meta name="theme-color" content="#0a0a0a">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Skydiver by Tarfase">
+<meta property="og:site_name" content="Tarfase Skydiver">
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(description)}">
 <meta property="og:url" content="{url}">
@@ -196,11 +203,11 @@ def index():
     grid = "".join(f'<div class="card"><h3>{esc(t)}</h3><p>{esc(d)}</p></div>' for t, d in cards)
     body = f"""
 <section class="hero"><div class="wrap">
-<p class="eyebrow">Open source · macOS · MIT</p>
+<p class="eyebrow">Tarfase Skydiver · Open source · macOS · MIT</p>
 <h1>The open-source OpenAI Skydive alternative that <span class="lime-t">remembers</span>.</h1>
-<p class="lede">You speak. It clicks. It remembers. Skydiver is a voice and screen agent for your Mac that works with any model, or your ChatGPT plan, and knows what your team already decided.</p>
+<p class="lede">You speak. It clicks. It remembers. Tarfase Skydiver is a voice and screen agent for your Mac that works with any model, or your ChatGPT plan, and knows what your team already decided.</p>
 {CTA}
-<img class="shot hero-img" src="assets/hero.png" alt="Skydiver: the lime companion flies to the Add provider button in a dashboard and says: Your team decided: Clerk for auth. Adding it." width="1600" height="800">
+<img class="shot hero-img" src="assets/hero.jpg" alt="Skydiver: the lime companion flies to the Add provider button in a dashboard and says: Your team decided: Clerk for auth. Adding it." width="1600" height="800">
 </div></section>
 
 <section class="wrap"><h2>Why Skydiver</h2><div class="grid">{grid}</div></section>
@@ -210,18 +217,18 @@ def index():
 <p><a href="{TARFASE}">Tarfase</a> turns your team’s AI coding sessions into engineering decisions the team approves. Skydiver reads them, so the agent on your screen knows what your agents in the editor already agreed.</p>
 {MEMORY_CMDS}
 <p>That is all. Skydiver finds the key <code>tarfase connect</code> saved for Claude Code, Cursor or Codex. Nothing to paste. <a href="voice-memory">How team memory works</a>.</p></div>
-<img class="shot narrow" src="assets/screens/popover-memory.png" alt="The Skydiver Memory tab with Tarfase connected, voice examples, team decisions and notes." width="416" height="698" loading="lazy">
+<img class="shot narrow" src="assets/screens/popover-memory.jpg" alt="The Skydiver Memory tab with Tarfase connected, voice examples, team decisions and notes." width="416" height="698" loading="lazy">
 </section>
 
 <section class="wrap"><p class="eyebrow">Setup</p><h2>Two steps, then talk</h2>
-<div class="two"><figure><img class="shot" src="assets/screens/onboarding-allow.png" alt="Setup step 1 of 2: Microphone, Screen Recording and Accessibility on one screen." loading="lazy"><figcaption><b>1. Allow.</b> Three switches on one screen; each ticks by itself.</figcaption></figure>
-<figure><img class="shot" src="assets/screens/onboarding-start.png" alt="Setup step 2 of 2: pick a brain, Tarfase memory connected, what leaves this Mac, Start Skydiver." loading="lazy"><figcaption><b>2. Start.</b> Pick a brain, switch memory on, read what leaves your Mac, start.</figcaption></figure></div>
+<div class="two"><figure><img class="shot" src="assets/screens/onboarding-allow.jpg" alt="Setup step 1 of 2: Microphone, Screen Recording and Accessibility on one screen." loading="lazy"><figcaption><b>1. Allow.</b> Three switches on one screen; each ticks by itself.</figcaption></figure>
+<figure><img class="shot" src="assets/screens/onboarding-start.jpg" alt="Setup step 2 of 2: pick a brain, Tarfase memory connected, what leaves this Mac, Start Skydiver." loading="lazy"><figcaption><b>2. Start.</b> Pick a brain, switch memory on, read what leaves your Mac, start.</figcaption></figure></div>
 <p>Then hold <kbd>⌃</kbd> <kbd>Space</kbd> in any app and say what you want.</p></section>
 
 <section class="wrap" id="compare"><p class="eyebrow">Compare</p><h2>Skydiver vs OpenAI Skydive</h2>{compare_table()}{sources_html()}
 <p><a href="skydiver-vs-openai-skydive">Full comparison</a> · <a href="openai-skydive-alternative-eu">Skydive in the EU, UK and Switzerland</a></p></section>
 
-<section class="wrap split"><img class="shot narrow" src="assets/screens/popover.png" alt="The Skydiver popover with a running task and its timed steps." width="416" height="685" loading="lazy">
+<section class="wrap split"><img class="shot narrow" src="assets/screens/popover.jpg" alt="The Skydiver popover with a running task and its timed steps." width="416" height="685" loading="lazy">
 <div><p class="eyebrow">See every step</p><h2>Watch it work, stop it any time</h2>
 <p>The popover shows what is sent and to whom, Skydiver’s last spoken reply, the mode, and every step with its timing. History keeps six clocks per action. <kbd>Esc</kbd> twice stops everything.</p>
 <p><a href="what-leaves-your-computer">What leaves your computer</a></p></div></section>
@@ -229,10 +236,10 @@ def index():
 <section class="wrap">{faq_html(INDEX_FAQ)}</section>
 <section class="wrap final"><h2>You speak. It clicks. It remembers.</h2>{CTA}</section>
 """
-    return page("", "Skydiver: the open-source OpenAI Skydive alternative with team memory",
-                "Skydiver is a free, open-source (MIT) voice and screen agent for macOS. You speak, it clicks, and it remembers your "
+    return page("", "Tarfase Skydiver: the open-source OpenAI Skydive alternative with team memory",
+                "Tarfase Skydiver is a free, open-source (MIT) voice and screen agent for macOS. You speak, it clicks, and it remembers your "
                 "team's decisions from Tarfase. Any model or your ChatGPT plan. One DMG, two setup steps.",
-                body, ld=[APP, faq_ld(INDEX_FAQ)])
+                body, ld=[WEBSITE, APP, faq_ld(INDEX_FAQ)])
 
 
 def alternative():
@@ -269,7 +276,7 @@ def alternative():
 {sources_html()}
 {faq_html(faq)}
 </article>"""
-    return page("openai-skydive-alternative", "OpenAI Skydive alternative: Skydiver, open source and with team memory",
+    return page("openai-skydive-alternative", "Open-source OpenAI Skydive alternative",
                 "Looking for an OpenAI Skydive alternative? Skydiver is a free, open-source voice and screen agent for macOS that works with "
                 "any model or your ChatGPT plan, works in the EU, and remembers your team's decisions.",
                 body, ld=[APP, faq_ld(faq), crumbs_ld("OpenAI Skydive alternative", "openai-skydive-alternative")])
@@ -296,7 +303,7 @@ def versus():
 {CTA}
 {faq_html(faq)}
 </article>"""
-    return page("skydiver-vs-openai-skydive", "Skydiver vs OpenAI Skydive: open source, any model, team memory",
+    return page("skydiver-vs-openai-skydive", "Skydiver vs OpenAI Skydive",
                 "Skydiver vs OpenAI Skydive side by side: open source, models, plans, EU availability, team memory, install and safety.",
                 body, ld=[APP, faq_ld(faq), crumbs_ld("Skydiver vs OpenAI Skydive", "skydiver-vs-openai-skydive")])
 
@@ -322,7 +329,7 @@ def eu():
 {sources_html()}
 {faq_html(faq)}
 </article>"""
-    return page("openai-skydive-alternative-eu", "OpenAI Skydive in the EU, UK and Switzerland: open alternative that works",
+    return page("openai-skydive-alternative-eu", "OpenAI Skydive in the EU, UK, Switzerland",
                 "OpenAI Skydive is not available to ChatGPT Pro users in the EEA, UK and Switzerland at launch. Skydiver is an open-source "
                 "voice and screen agent for macOS that works there, with any model or a local one.",
                 body, ld=[APP, faq_ld(faq), crumbs_ld("OpenAI Skydive in the EU", "openai-skydive-alternative-eu")])
@@ -349,7 +356,7 @@ def memory():
 <p class="eyebrow">Team memory</p>
 <h1>Ask your team’s decisions out loud</h1>
 <p class="lede">Skydiver reads the engineering decisions your team approved in <a href="{TARFASE}">Tarfase</a>. Ask with your voice, and every task it runs follows what your team agreed.</p>
-<img class="shot narrow center" src="assets/screens/popover-memory.png" alt="The Skydiver Memory tab: Tarfase connected, 4 decisions, voice examples and notes." loading="lazy">
+<img class="shot narrow center" src="assets/screens/popover-memory.jpg" alt="The Skydiver Memory tab: Tarfase connected, 4 decisions, voice examples and notes." loading="lazy">
 <h2>Connect once</h2>
 {MEMORY_CMDS}
 <p><code>tarfase connect</code> saves a key for Claude Code, Cursor or Codex. Skydiver finds it in <code>~/.claude.json</code>, <code>~/.cursor/mcp.json</code> or <code>~/.codex/config.toml</code>, so there is nothing to paste. In the app, <b>Memory › Connect Tarfase</b> runs both commands in a Terminal window you can watch.</p>
@@ -364,7 +371,7 @@ def memory():
 <div class="cta"><a class="btn lime" href="{TARFASE}">Get Tarfase</a><a class="btn ghost" href="{DMG}">Download Skydiver</a></div>
 {faq_html(faq)}
 </article>"""
-    return page("voice-memory", "Team memory by voice: ask your Tarfase decisions out loud with Skydiver",
+    return page("voice-memory", "Ask your team's decisions by voice",
                 "Skydiver reads your team's approved engineering decisions from Tarfase. Ask 'what did we decide about auth?' out loud, "
                 "and every task follows what your team agreed. Connect with tarfase connect; nothing to paste.",
                 body, ld=[APP, faq_ld(faq), crumbs_ld("Team memory by voice", "voice-memory")])
@@ -394,7 +401,7 @@ def privacy():
 <li><b>Notes</b> you dictate stay in <code>~/.skydiver/notes.jsonl</code>.</li></ul>
 {faq_html(faq)}
 </article>"""
-    return page("what-leaves-your-computer", "What leaves your computer with Skydiver: screen, voice, keys, memory",
+    return page("what-leaves-your-computer", "What leaves your computer",
                 "Exactly what Skydiver sends, to whom and how often: your model, the Live model, OpenAI for voice, and Tarfase (key only). "
                 "No telemetry; passwords never read; local models keep everything on your Mac.",
                 body, ld=[faq_ld(faq), crumbs_ld("What leaves your computer", "what-leaves-your-computer")])
@@ -434,8 +441,8 @@ def install():
 </div>
 <p>After that it opens normally. Verify the download with <code>shasum -a 256 Skydiver.dmg</code> against <a href="{REPO}/releases/latest/download/SHA256SUMS.txt">SHA256SUMS.txt</a>.</p>
 <h2>3. Two setup steps</h2>
-<div class="two"><figure><img class="shot" src="assets/screens/onboarding-allow.png" alt="Setup step 1 of 2: Microphone, Screen Recording and Accessibility on one screen." loading="lazy"><figcaption><b>Allow.</b> Three switches on one screen.</figcaption></figure>
-<figure><img class="shot" src="assets/screens/onboarding-start.png" alt="Setup step 2 of 2: pick a brain, Tarfase memory, Start Skydiver." loading="lazy"><figcaption><b>Start.</b> Pick a brain, switch on memory, start.</figcaption></figure></div>
+<div class="two"><figure><img class="shot" src="assets/screens/onboarding-allow.jpg" alt="Setup step 1 of 2: Microphone, Screen Recording and Accessibility on one screen." loading="lazy"><figcaption><b>Allow.</b> Three switches on one screen.</figcaption></figure>
+<figure><img class="shot" src="assets/screens/onboarding-start.jpg" alt="Setup step 2 of 2: pick a brain, Tarfase memory, Start Skydiver." loading="lazy"><figcaption><b>Start.</b> Pick a brain, switch on memory, start.</figcaption></figure></div>
 <p>Then hold <kbd>⌃</kbd> <kbd>Space</kbd> in any app and talk. Connect team memory with <a href="voice-memory"><code>tarfase connect</code></a>.</p>
 <p>Intel Mac? <a href="{REPO}#build-from-source">Build from source</a>.</p>
 {faq_html(faq)}
@@ -449,7 +456,7 @@ def install():
             {"@type": "HowToStep", "name": "Start", "text": "Pick a brain, switch on Tarfase memory and press Start Skydiver."},
         ],
     }
-    return page("install", "Install Skydiver on Mac: one line, no Gatekeeper warning",
+    return page("install", "Install Skydiver on Mac in one line",
                 "Install Skydiver with one Terminal command (checks the SHA-256, no Gatekeeper warning), or open the DMG. "
                 "Fix “Apple cannot check it for malicious software” on macOS 14 and 15.",
                 body, ld=[APP, howto, faq_ld(faq), crumbs_ld("Install", "install")])
@@ -529,7 +536,7 @@ def main() -> None:
         f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n',
         encoding="utf-8")
     (DOCS / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE}sitemap.xml\n", encoding="utf-8")
-    (DOCS / "404.html").write_text(page("404", "Not found · Skydiver", "This page does not exist.",
+    (DOCS / "404.html").write_text(page("404", "Not found", "This page does not exist.",
                                         '<section class="wrap prose"><h1>Not found</h1><p><a href="./">Back to Skydiver</a></p></section>'),
                                    encoding="utf-8")
     llms = f"""# Skydiver
