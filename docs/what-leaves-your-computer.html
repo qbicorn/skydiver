@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What leaves your computer with Skydiver: screen, voice, keys, memory</title>
+<meta name="description" content="Exactly what Skydiver sends, to whom and how often: your model, the Live model, OpenAI for voice, and Tarfase (key only). No telemetry; passwords never read; local models keep everything on your Mac.">
+<link rel="canonical" href="https://qbicorn.github.io/skydiver/what-leaves-your-computer">
+<link rel="icon" href="assets/icon.png" type="image/png">
+<link rel="stylesheet" href="assets/site.css">
+<meta name="theme-color" content="#0a0a0a">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Skydiver by Tarfase">
+<meta property="og:title" content="What leaves your computer with Skydiver: screen, voice, keys, memory">
+<meta property="og:description" content="Exactly what Skydiver sends, to whom and how often: your model, the Live model, OpenAI for voice, and Tarfase (key only). No telemetry; passwords never read; local models keep everything on your Mac.">
+<meta property="og:url" content="https://qbicorn.github.io/skydiver/what-leaves-your-computer">
+<meta property="og:image" content="https://qbicorn.github.io/skydiver/assets/social-preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="What leaves your computer with Skydiver: screen, voice, keys, memory">
+<meta name="twitter:description" content="Exactly what Skydiver sends, to whom and how often: your model, the Live model, OpenAI for voice, and Tarfase (key only). No telemetry; passwords never read; local models keep everything on your Mac.">
+<meta name="twitter:image" content="https://qbicorn.github.io/skydiver/assets/social-preview.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does Skydiver have telemetry?", "acceptedAnswer": {"@type": "Answer", "text": "No. Timing logs stay on your Mac."}}, {"@type": "Question", "name": "Are passwords read?", "acceptedAnswer": {"@type": "Answer", "text": "No. Password and secure field values are never read or sent."}}, {"@type": "Question", "name": "Where are my API keys?", "acceptedAnswer": {"@type": "Answer", "text": "In your login Keychain. The app hands the keys the brain needs to the brain process it starts, as its environment; never over the network, never to files or logs."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Skydiver", "item": "https://qbicorn.github.io/skydiver/"}, {"@type": "ListItem", "position": 2, "name": "What leaves your computer", "item": "https://qbicorn.github.io/skydiver/what-leaves-your-computer"}]}</script>
+</head>
+<body>
+<header class="nav"><div class="wrap navin">
+<a class="brand" href="./"><img src="assets/icon.png" alt="" width="26" height="26"><span>Skydiver</span><em>by Tarfase</em></a>
+<nav><a href="voice-memory">Memory</a><a href="skydiver-vs-openai-skydive">Compare</a><a href="openai-skydive-alternative-eu">EU</a><a href="https://github.com/qbicorn/skydiver">GitHub</a><a class="btn small lime" href="https://github.com/qbicorn/skydiver/releases/latest/download/Skydiver.dmg">Download</a></nav>
+</div></header>
+<main>
+
+<article class="wrap prose">
+<p class="eyebrow">Privacy</p>
+<h1>What leaves your computer</h1>
+<p class="lede">While Skydiver runs, it streams your screen to the model you pick, like every screen agent. Setup says so before any frame is sent, and the menu bar shows what goes where.</p>
+<div class="tablewrap"><table><thead><tr><th>Who gets it</th><th>What</th><th>How often</th></tr></thead><tbody><tr><th>Your model (OpenRouter, OpenAI, Anthropic, Google)</th><td>Newest frame, task, accessibility text, matching team decisions</td><td>Once per planning turn</td></tr><tr><th>Live model (Google by default, or OpenAI)</th><td>Voice and screen</td><td>While Live is on</td></tr><tr><th>OpenAI, if its key is saved</th><td>Push-to-talk audio; the action and frame for the safety check</td><td>Per push to talk; per click or typed text</td></tr><tr><th>Tarfase, if connected</th><td>Your Tarfase key only; Skydiver reads decisions back</td><td>When a session starts, at most every 10 minutes, and when you ask</td></tr></tbody></table></div>
+<ul><li><b>Private mode</b> sends only the windows of one app you pick; the rest is black.</li>
+<li><b>A local model</b> keeps frames, voice and text on your Mac.</li>
+<li><b>Notes</b> you dictate stay in <code>~/.skydiver/notes.jsonl</code>.</li></ul>
+<section class="faq" id="faq"><h2>Questions</h2>
+<details><summary>Does Skydiver have telemetry?</summary><p>No. Timing logs stay on your Mac.</p></details>
+<details><summary>Are passwords read?</summary><p>No. Password and secure field values are never read or sent.</p></details>
+<details><summary>Where are my API keys?</summary><p>In your login Keychain. The app hands the keys the brain needs to the brain process it starts, as its environment; never over the network, never to files or logs.</p></details>
+</section>
+</article>
+</main>
+<footer><div class="wrap foot">
+<div><a class="brand" href="./"><img src="assets/icon.png" alt="" width="22" height="22"><span>Skydiver</span><em>by Tarfase</em></a>
+<p>Open source (MIT). Built by <a href="https://tarfase.com">Tarfase</a>, the decision memory for AI coding teams.</p></div>
+<div class="cols"><div><b>Product</b><a href="https://github.com/qbicorn/skydiver/releases/latest/download/Skydiver.dmg">Download for Mac</a><a href="voice-memory">Team memory by voice</a><a href="what-leaves-your-computer">What leaves your computer</a><a href="https://github.com/qbicorn/skydiver#build-from-source">Build from source</a></div>
+<div><b>Compare</b><a href="openai-skydive-alternative">OpenAI Skydive alternative</a><a href="skydiver-vs-openai-skydive">Skydiver vs OpenAI Skydive</a><a href="openai-skydive-alternative-eu">Skydive in the EU, UK, CH</a></div>
+<div><b>Project</b><a href="https://github.com/qbicorn/skydiver">GitHub</a><a href="https://github.com/qbicorn/skydiver/releases">Releases</a><a href="https://github.com/qbicorn/skydiver/blob/main/SECURITY.md">Security</a><a href="llms.txt">llms.txt</a></div></div>
+</div><div class="wrap fine">Skydiver is not affiliated with OpenAI. OpenAI and Skydive are trademarks of OpenAI. Updated 2026-12-15.</div></footer>
+</body>
+</html>
